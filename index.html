@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Aransemen Musik Pribadi</title>
+
+  <!-- Google Fonts: Montserrat untuk Judul & Newsreader/EB Garamond (Karakter Plantin) untuk Subjudul & Isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #fbf8f1;
+      --bg-card: #ffffff;
+      --bg-soft: #f3ede0;
+      --ink-main: #1f1b18;
+      --ink-muted: #5a524a;
+      --accent-brass: #9c6626;
+      --accent-brass-dark: #7a4d19;
+      --border-line: #e2d8c5;
+      --staff-line: rgba(156, 102, 38, 0.14);
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Plantin', 'Plantin MT Pro', 'Newsreader', 'EB Garamond', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.65;
+      /* Latar belakang tekstur garis paranada (musical staff) halus */
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 11px,
+          var(--staff-line) 11px,
+          var(--staff-line) 12px,
+          transparent 12px,
+          transparent 23px,
+          var(--staff-line) 23px,
+          var(--staff-line) 24px,
+          transparent 24px,
+          transparent 35px,
+          var(--staff-line) 35px,
+          var(--staff-line) 36px,
+          transparent 36px,
+          transparent 47px,
+          var(--staff-line) 47px,
+          var(--staff-line) 48px,
+          transparent 48px,
+          transparent 59px,
+          var(--staff-line) 59px,
+          var(--staff-line) 60px,
+          transparent 60px,
+          transparent 140px
+        );
+    }
+
+    /* Semua Judul Utama pakai Montserrat */
+    h1, h2, h3, .brand-title, .modal-title {
+      font-family: var(--font-heading);
+      letter-spacing: -0.02em;
+      color: var(--ink-main);
+    }
+
+    /* Header Navigasi Sederhana */
+    header {
+      background: rgba(251, 248, 241, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .clef-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ink-main);
+      color: #f6e7c8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-upload-test {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      border: 1px solid var(--border-line);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-upload-test:hover {
+      background: var(--accent-brass);
+      color: #fff;
+      border-color: var(--accent-brass);
+    }
+
+    /* Container Utama */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Bagian Profil Pribadi */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 42px;
+      box-shadow: 0 10px 30px rgba(31, 27, 24, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-ornament {
+      position: absolute;
+      right: 28px;
+      top: 18px;
+      font-size: 84px;
+      color: rgba(156, 102, 38, 0.09);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      font-style: italic;
+      color: var(--accent-brass);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      color: var(--ink-muted);
+      max-width: 680px;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-line);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--ink-main);
+    }
+
+    /* Bagian Daftar Karya */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink-main);
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Kartu Karya Aransemen */
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(31, 27, 24, 0.03);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .song-card:hover {
+      border-color: var(--accent-brass);
+      transform: translateY(-2px);
+    }
+
+    /* Elemen Piringan Hitam (Vinyl) Interaktif */
+    .vinyl-wrap {
+      width: 96px;
+      height: 96px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-disc {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #1c1917 0px,
+          #1c1917 3px,
+          #2e2925 4px,
+          #1c1917 5px
+        );
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .song-card.is-playing .vinyl-disc {
+      animation: spinVinyl 6s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-label {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-brass);
+      border: 2px solid #f7e6c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .song-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .song-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .song-year {
+      font-size: 14px;
+      color: var(--accent-brass);
+      font-weight: 600;
+      background: var(--bg-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .song-subtitle {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .song-note {
+      color: var(--ink-main);
+      font-size: 16.5px;
+      margin-bottom: 16px;
+    }
+
+    .song-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-play {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 600;
+      background: var(--ink-main);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-play:hover,
+    .song-card.is-playing .btn-play {
+      background: var(--accent-brass);
+    }
+
+    .btn-pdf {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--ink-main);
+      border: 1.5px solid var(--ink-main);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pdf:hover {
+      background: var(--bg-soft);
+      border-color: var(--accent-brass);
+      color: var(--accent-brass-dark);
+    }
+
+    /* Equalizer Mini */
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      margin-left: 4px;
+      opacity: 0.35;
+    }
+
+    .song-card.is-playing .equalizer {
+      opacity: 1;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 5px;
+      background: var(--accent-brass);
+      border-radius: 2px;
+    }
+
+    .song-card.is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s infinite alternate; }
+    .song-card.is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s 0.2s infinite alternate; }
+    .song-card.is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s 0.1s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* Modal Penampil PDF & Form Uji Coba */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 16, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-line);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 68vh;
+      border: none;
+      background: #525659;
+    }
+
+    .modal-footer {
+      padding: 12px 22px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .form-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 15.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      background: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      border-top: 1px solid var(--border-line);
+    }
+
+    @media (max-width: 640px) {
+      .song-card {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .vinyl-wrap {
+        width: 72px;
+        height: 72px;
+      }
+      .vinyl-disc {
+        width: 70px;
+        height: 70px;
+      }
+      .hero-card {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="clef-badge">𝄞</span>
+        <span class="brand-title">Arsip Aransemen Saya</span>
+      </a>
+      <button class="btn-upload-test" onclick="bukaModalUpload()">+ Uji Coba File PDF / MP3</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Profil Pribadi -->
+    <section class="hero-card">
+      <div class="hero-ornament">𝄞 𝄢</div>
+      <p class="hero-eyebrow">Catatan &amp; Portofolio Musik Pribadi</p>
+      <h1>Halo, Saya [Nama Kamu]</h1>
+      <p class="hero-bio">
+        Selamat datang di ruang arsip musik pribadi saya. Halaman ini berisi kumpulan lagu yang pernah saya tulis dan aransemen ulang—lengkap dengan cuplikan audio serta dokumen partitur atau <em>lead sheet</em> (PDF) untuk didengarkan dan dibaca.
+      </p>
+      <div class="hero-tags">
+        <span class="tag-pill">🎹 Piano &amp; String Arrangement</span>
+        <span class="tag-pill">🎼 Transkripsi &amp; Lead Sheet</span>
+        <span class="tag-pill">🎧 Pop, Akustik &amp; Orkestra Mini</span>
+      </div>
+    </section>
+
+    <!-- Daftar Portofolio Lagu -->
+    <section>
+      <div class="section-header">
+        <h2>Daftar Karya Aransemen</h2>
+        <span class="section-subtitle">Klik piringan hitam untuk memutar, atau buka PDF untuk melihat partitur</span>
+      </div>
+
+      <div class="song-list" id="songList"></div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 [Nama Kamu] &mdash; Arsip Pribadi Karya &amp; Aransemen Musik.
+  </footer>
+
+  <!-- Modal Penampil PDF -->
+  <div class="modal-backdrop" id="pdfModal" onclick="tutupJikaLuar(event, 'pdfModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="pdfModalTitle">Partitur Lagu</div>
+        <button class="modal-close" onclick="tutupModal('pdfModal')">&times;</button>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="Pratinjau Partitur PDF"></iframe>
+      <div class="modal-footer">
+        <span id="pdfModalSubtitle">Dokumen Partitur / Lead Sheet</span>
+        <a id="pdfDownloadLink" href="#" download="partitur.pdf" class="btn-pdf">⬇ Unduh PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Uji Coba Unggah PDF & MP3 Lokal -->
+  <div class="modal-backdrop" id="uploadModal" onclick="tutupJikaLuar(event, 'uploadModal')">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title">Uji Coba Tambah Lagu &amp; PDF</div>
+        <button class="modal-close" onclick="tutupModal('uploadModal')">&times;</button>
+      </div>
+      <form class="form-body" onsubmit="tambahLaguUjiCoba(event)">
+        <div class="form-group">
+          <label>Judul Lagu</label>
+          <input type="text" id="inJudul" placeholder="Contoh: Senja di Beranda" required />
+        </div>
+        <div class="form-group">
+          <label>Pencipta Asli &amp; Format Aransemen</label>
+          <input type="text" id="inSubjudul" placeholder="Contoh: Karya Pribadi • Aransemen Piano &amp; Biola" required />
+        </div>
+        <div class="form-group">
+          <label>Catatan Singkat Aransemen</label>
+          <textarea id="inCatatan" rows="3" placeholder="Ceritakan sedikit tentang nuansa atau instrumen di aransemen ini..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Pilih File Partitur (.PDF) dari Perangkatmu</label>
+          <input type="file" id="inPdf" accept="application/pdf" />
+        </div>
+        <div class="form-group">
+          <label>Pilih File Audio (.MP3 / .WAV) (Opsional)</label>
+          <input type="file" id="inAudio" accept="audio/*" />
+        </div>
+        <button type="submit" class="btn-play" style="justify-content: center; margin-top: 6px;">
+          Tampilkan di Daftar Portofolio
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA PORTOFOLIO LAGU (Silakan edit daftar di bawah ini sesuai karyamu)
+    // =========================================================================
+    const koleksiAransemen = [
+      {
+        judul: "Melodi Hujan di Bulan Juni",
+        subjudul: "Karya Pribadi • Aransemen Piano Solo & Cello",
+        tahun: "2026",
+        catatan: "Aransemen intim dengan progresi akor jazz lembut dan melodi cello sebagai suara kedua di bagian reff.",
+        pdfFile: "",   // Isi jika sudah punya file lokal, contoh: "partitur/melodi-hujan.pdf"
+        audioFile: "", // Isi jika sudah punya file lokal, contoh: "audio/melodi-hujan.mp3"
+        notesDemo: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63]
+      },
+      {
+        judul: "Pulang ke Kota Lama",
+        subjudul: "Aransemen Ulang • Format Akustik Kuartet Gesek",
+        tahun: "2025",
+        catatan: "Mengubah lagu pop tempo sedang menjadi aransemen string quartet bergaya klasik modern dengan dinamika lembut.",
+        pdfFile: "",   // Contoh: "partitur/pulang-ke-kota-lama.pdf"
+        audioFile: "", // Contoh: "audio/pulang-ke-kota-lama.mp3"
+        notesDemo: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23]
+      },
+      {
+        judul: "Langkah Kecil Menuju Pagi",
+        subjudul: "Karya Orisinal • Instrumental Band & Brass Section",
+        tahun: "2025",
+        catatan: "Komposisi ceria bertempo 112 BPM yang memadukan petikan gitar bersih, elektrik piano, dan isian terompet ringan.",
+        pdfFile: "",   // Contoh: "partitur/langkah-kecil.pdf"
+        audioFile: "", // Contoh: "audio/langkah-kecil.mp3"
+        notesDemo: [329.63, 392.00, 493.88, 587.33, 493.88, 392.00]
+      }
+    ];
+
+    let laguAktifIndex = null;
+    let audioPlayer = new Audio();
+    let audioCtx = null;
+    let demoInterval = null;
+
+    // Render daftar lagu ke halaman
+    function renderDaftarLagu() {
+      const container = document.getElementById("songList");
+      container.innerHTML = "";
+
+      koleksiAransemen.forEach((lagu, index) => {
+        const sedangMain = laguAktifIndex === index;
+        const card = document.createElement("article");
+        card.className = "song-card" + (sedangMain ? " is-playing" : "");
+
+        card.innerHTML = `
+          <div class="vinyl-wrap" onclick="togglePutar(${index})" title="Klik untuk memutar / menjeda">
+            <div class="vinyl-disc">
+              <div class="vinyl-label">${sedangMain ? "❚❚" : "♪"}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="song-top">
+              <h3>${lagu.judul}</h3>
+              <span class="song-year">${lagu.tahun}</span>
+            </div>
+            <p class="song-subtitle">${lagu.subjudul}</p>
+            <p class="song-note">${lagu.catatan}</p>
+
+            <div class="song-actions">
+              <button class="btn-play" onclick="togglePutar(${index})">
+                <span>${sedangMain ? "⏸ Jeda Audio" : "▶ Putar Audio"}</span>
+                <span class="equalizer">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </span>
+              </button>
+
+              <button class="btn-pdf" onclick="bukaPartitur(${index})">
+                📄 Lihat Partitur (PDF)
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Pemutar Audio (Memakai file MP3 asli jika ada, atau nada piano demo jika kosong)
+    function hentikanSemuaAudio() {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      if (demoInterval) {
+        clearInterval(demoInterval);
+        demoInterval = null;
+      }
+    }
+
+    function togglePutar(index) {
+      if (laguAktifIndex === index) {
+        hentikanSemuaAudio();
+        laguAktifIndex = null;
+        renderDaftarLagu();
+        return;
+      }
+
+      hentikanSemuaAudio();
+      laguAktifIndex = index;
+      const lagu = koleksiAransemen[index];
+      renderDaftarLagu();
+
+      if (lagu.audioFile) {
+        audioPlayer.src = lagu.audioFile;
+        audioPlayer.play();
+        audioPlayer.onended = () => {
+          laguAktifIndex = null;
+          renderDaftarLagu();
+        };
+      } else {
+        // Nada demo sintetis agar tombol Play tetap bisa langsung dicoba
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let step = 0;
+        const mainkanNada = () => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = lagu.notesDemo[step % lagu.notesDemo.length];
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.55);
+          step++;
+        };
+        mainkanNada();
+        demoInterval = setInterval(mainkanNada, 600);
+      }
+    }
+
+    // Generator PDF Contoh Otomatis (agar tombol Lihat Partitur langsung berfungsi meski belum ada file PDF)
+    function buatPdfContohBlob(lagu) {
+      const teksJudul = lagu.judul.replace(/[()]/g, "");
+      const teksSub = lagu.subjudul.replace(/[()]/g, "");
+      const teksCatatan = lagu.catatan.slice(0, 75).replace(/[()]/g, "");
+
+      const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 540 >>
+stream
+BT
+/F1 20 Tf 60 760 Td (${teksJudul}) Tj
+/F2 12 Tf 0 -24 Td (${teksSub}) Tj
+/F2 11 Tf 0 -30 Td (Catatan: ${teksCatatan}...) Tj
+/F1 12 Tf 0 -46 Td (Contoh Lembar Partitur / Lead Sheet:) Tj
+/F2 11 Tf 0 -28 Td (Intro:  | Cmaj7     | Am7       | Fmaj7     | G6        |) Tj
+0 -22 Td (Verse:  | Cmaj7     | Em7       | Dm7       | G7sus4 G7 |) Tj
+0 -22 Td (Chorus: | Fmaj7     | G/F       | Em7       | Am7       |) Tj
+0 -22 Td (Outro:  | Dm7       | G13       | Cmaj9     |           |) Tj
+ET
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000248 00000 n 
+0000000840 00000 n 
+0000000913 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+983
+%%EOF`;
+
+      const blob = new Blob([pdfContent], { type: "application/pdf" });
+      return URL.createObjectURL(blob);
+    }
+
+    // Membuka Jendela Penampil PDF
+    function bukaPartitur(index) {
+      const lagu = koleksiAransemen[index];
+      const pdfUrl = lagu.pdfFile ? lagu.pdfFile : buatPdfContohBlob(lagu);
+
+      document.getElementById("pdfModalTitle").textContent = lagu.judul;
+      document.getElementById("pdfModalSubtitle").textContent = lagu.subjudul;
+      document.getElementById("pdfFrame").src = pdfUrl;
+      document.getElementById("pdfDownloadLink").href = pdfUrl;
+      document.getElementById("pdfDownloadLink").download = lagu.judul.toLowerCase().replace(/\s+/g, "-") + ".pdf";
+
+      document.getElementById("pdfModal").classList.add("active");
+    }
+
+    // Modal Uji Coba Upload PDF & MP3 Lokal
+    function bukaModalUpload() {
+      document.getElementById("uploadModal").classList.add("active");
+    }
+
+    function tambahLaguUjiCoba(e) {
+      e.preventDefault();
+      const judul = document.getElementById("inJudul").value;
+      const subjudul = document.getElementById("inSubjudul").value;
+      const catatan = document.getElementById("inCatatan").value || "Aransemen musik pribadi.";
+      const filePdf = document.getElementById("inPdf").files[0];
+      const fileAudio = document.getElementById("inAudio").files[0];
+
+      koleksiAransemen.unshift({
+        judul: judul,
+        subjudul: subjudul,
+        tahun: "2026",
+        catatan: catatan,
+        pdfFile: filePdf ? URL.createObjectURL(filePdf) : "",
+        audioFile: fileAudio ? URL.createObjectURL(fileAudio) : "",
+        notesDemo: [261.63, 329.63, 392.00, 523.25]
+      });
+
+      e.target.reset();
+      tutupModal("uploadModal");
+      renderDaftarLagu();
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.remove("active");
+      if (id === "pdfModal") {
+        document.getElementById("pdfFrame").src = "";
+      }
+    }
+
+    function tutupJikaLuar(event, id) {
+      if (event.target.id === id) {
+        tutupModal(id);
+      }
+    }
+
+    // Inisialisasi tampilan awal
+    renderDaftarLagu();
+  </script>
+</body>
+</html>
